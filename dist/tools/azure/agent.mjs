@@ -1,6 +1,6 @@
-import { BuildAgentBase } from "../libs/agents.mjs";
 import * as os from "node:os";
 import * as process from "node:process";
+import { BuildAgentBase } from "../libs/agents.mjs";
 // src/agents/azure/command.ts
 var CMD_PREFIX = "##vso[";
 var TaskResult = /* @__PURE__ */ function(TaskResult) {

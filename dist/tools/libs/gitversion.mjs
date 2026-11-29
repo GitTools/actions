@@ -1,8 +1,8 @@
-import { ArgumentsBuilder, DotnetTool, RunnerBase, SettingsProvider, keysOf } from "./tools.mjs";
-import { allIndexesOf } from "../lib.mjs";
 import * as path from "node:path";
 import * as fs from "node:fs/promises";
 import * as crypto from "node:crypto";
+import { ArgumentsBuilder, DotnetTool, RunnerBase, SettingsProvider, keysOf } from "./tools.mjs";
+import { allIndexesOf } from "../lib.mjs";
 // src/tools/gitversion/settings.ts
 var GitVersionSettingsProvider = class extends SettingsProvider {
 	getExecuteSettings() {

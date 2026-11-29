@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import * as os from "node:os";
-import * as process$2 from "node:process";
+import * as process$1 from "node:process";
 import { randomUUID } from "node:crypto";
 import { execFile } from "node:child_process";
 import * as fs from "node:fs/promises";
@@ -309,7 +309,7 @@ var require_legacy_streams = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 			if (this.encoding) this.setEncoding(this.encoding);
 			if (this.start !== void 0) {
 				if ("number" !== typeof this.start) throw TypeError("start must be a Number");
-				if (this.end === void 0) this.end = Infinity;
+				if (this.end === void 0) this.end = 1e400;
 				else if ("number" !== typeof this.end) throw TypeError("end must be a Number");
 				if (this.start > this.end) throw new Error("start must be <= end");
 				this.pos = this.start;
@@ -746,7 +746,7 @@ var require_retry_operation = /* @__PURE__ */ __commonJSMin(((exports, module) =
 		this._originalTimeouts = JSON.parse(JSON.stringify(timeouts));
 		this._timeouts = timeouts;
 		this._options = options || {};
-		this._maxRetryTime = options && options.maxRetryTime || Infinity;
+		this._maxRetryTime = options && options.maxRetryTime || 1e400;
 		this._fn = null;
 		this._errors = [];
 		this._attempts = 1;
@@ -859,7 +859,7 @@ var require_retry$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			retries: 10,
 			factor: 2,
 			minTimeout: 1e3,
-			maxTimeout: Infinity,
+			maxTimeout: 1e400,
 			randomize: false
 		};
 		for (var key in options) opts[key] = options[key];
@@ -948,7 +948,7 @@ var require_signal_exit = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			emitter.emitted = {};
 		}
 		if (!emitter.infinite) {
-			emitter.setMaxListeners(Infinity);
+			emitter.setMaxListeners(1e400);
 			emitter.infinite = true;
 		}
 		module.exports = function(cb, opts) {
@@ -1434,7 +1434,7 @@ var require_filesystem = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_elf = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var interpreterPath = (elf) => {
 		if (elf.length < 64) return null;
-		if (elf.readUInt32BE(0) !== 2135247942) return null;
+		if (elf.readUInt32BE(0) !== 0x7f454c46) return null;
 		if (elf.readUInt8(4) !== 2) return null;
 		if (elf.readUInt8(5) !== 1) return null;
 		const offset = elf.readUInt32LE(32);
@@ -1673,7 +1673,7 @@ var require_constants = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		MAX_SAFE_COMPONENT_LENGTH: 16,
 		MAX_SAFE_BUILD_LENGTH: 250,
 		MAX_SAFE_INTEGER: Number.MAX_SAFE_INTEGER || 
-		/* istanbul ignore next */ 9007199254740991,
+		/* istanbul ignore next */ 0x1fffffffffffff,
 		WHITESPACE_CHARACTERS: [
 			"	",
 			"\n",
@@ -2244,8 +2244,7 @@ var require_coerce = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			coerceRtlRegex.lastIndex = -1;
 		}
 		if (match === null) return null;
-		const major = match[2];
-		return parse(`${major}.${match[3] || "0"}.${match[4] || "0"}${options.includePrerelease && match[5] ? `-${match[5]}` : ""}${options.includePrerelease && match[6] ? `+${match[6]}` : ""}`, options);
+		return parse(`${match[2]}.${match[3] || "0"}.${match[4] || "0"}${options.includePrerelease && match[5] ? `-${match[5]}` : ""}${options.includePrerelease && match[6] ? `+${match[6]}` : ""}`, options);
 	};
 	module.exports = coerce;
 }));
@@ -3407,7 +3406,7 @@ var access = async (filePath) => {
 * @return {Promise<string>} Resolves the absolute file path just checked, or undefined.
 */
 var isExecutable = async (absPath, options = {}) => {
-	const extension = ((options.env || process$2.env).PATHEXT || "").split(path.delimiter).concat("");
+	const extension = ((options.env || process$1.env).PATHEXT || "").split(path.delimiter).concat("");
 	return (await Promise.all(extension.map(async (ext) => access(absPath + ext.toLowerCase())))).find((bin) => !!bin);
 };
 /**
@@ -3418,7 +3417,7 @@ var isExecutable = async (absPath, options = {}) => {
 * @return {string[]} Directories to dig into.
 */
 var getDirsToWalkThrough = (options) => {
-	return ((options.env || process$2.env)[process$2.platform === "win32" ? "Path" : "PATH"] || "").split(path.delimiter).concat(options.include || []).filter((p) => !(options.exclude || []).includes(p));
+	return ((options.env || process$1.env)[process$1.platform === "win32" ? "Path" : "PATH"] || "").split(path.delimiter).concat(options.include || []).filter((p) => !(options.exclude || []).includes(p));
 };
 /**
 * Returns async promise with absolute file path of given command,
@@ -3460,12 +3459,12 @@ var BuildAgentBase = class {
 		return this.getVariableAsPath(this.cacheDirVariable);
 	}
 	addPath(inputPath) {
-		const envName = process$2.platform === "win32" ? "Path" : "PATH";
-		const newPath = inputPath + path.delimiter + process$2.env[envName];
+		const envName = process$1.platform === "win32" ? "Path" : "PATH";
+		const newPath = inputPath + path.delimiter + process$1.env[envName];
 		this.debug(`new Path: ${newPath}`);
-		process$2.env[envName] = newPath;
-		process$2.env.Path = newPath;
-		this.info(`Updated PATH: ${process$2.env[envName]}`);
+		process$1.env[envName] = newPath;
+		process$1.env.Path = newPath;
+		this.info(`Updated PATH: ${process$1.env[envName]}`);
 	}
 	getInput(input, required) {
 		const inputProp = input.replaceAll(" ", "_").toUpperCase();
@@ -3485,7 +3484,7 @@ var BuildAgentBase = class {
 		return this.getDelimitedInput(input, "\n", required);
 	}
 	getVariable(name) {
-		const value = (process$2.env[name] || "").trim();
+		const value = (process$1.env[name] || "").trim();
 		this.debug(`getVariable - ${name}: ${value}`);
 		return value.trim();
 	}
@@ -3503,7 +3502,7 @@ var BuildAgentBase = class {
 	getExpandedString(pattern) {
 		const expanded = pattern.replace(/\$([A-Za-z_]\w*|{([A-Za-z_]\w*)})/g, (_, whole, braced) => {
 			const name = braced ?? whole;
-			const value = process$2.env[name.toUpperCase()];
+			const value = process$1.env[name.toUpperCase()];
 			return value === void 0 ? "" : value;
 		});
 		this.debug(`getExpandedString - ${pattern}: ${expanded}`);
@@ -3628,7 +3627,7 @@ var BuildAgentBase = class {
 	async exec(cmd, args) {
 		const execFile$1 = util.promisify(execFile);
 		try {
-			const { stdout, stderr } = await execFile$1(cmd, args, { maxBuffer: 10485760 });
+			const { stdout, stderr } = await execFile$1(cmd, args, { maxBuffer: 0xa00000 });
 			const normalizedStdout = typeof stdout === "string" ? stdout : stdout?.toString();
 			return {
 				code: 0,

@@ -1,6 +1,6 @@
-import { BuildAgentBase } from "../libs/agents.mjs";
 import * as process from "node:process";
 import os from "node:os";
+import { BuildAgentBase } from "../libs/agents.mjs";
 // src/agents/local/build-agent.ts
 var BuildAgent = class extends BuildAgentBase {
 	agentName = "Local";
