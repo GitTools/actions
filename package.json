@@ -58,7 +58,7 @@
     "markdownlint-cli": "0.50.0",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.2",
-    "simple-git": "4.2.2",
+    "simple-git": "4.3.0",
     "tfx-cli": "0.24.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
