@@ -52,7 +52,7 @@
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
     "glob": "15.0.8",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
     "markdownlint-cli": "0.50.1",
