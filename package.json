@@ -46,7 +46,7 @@
     "@types/node": "26.6.12",
     "@types/proper-lockfile": "4.1.4",
     "@types/semver": "7.8.0",
-    "@vitest/eslint-plugin": "1.6.28",
+    "@vitest/eslint-plugin": "1.6.29",
     "dotenv": "18.0.10",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
